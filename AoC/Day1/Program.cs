@@ -4,7 +4,7 @@ class Program
 {
     static void Main(string[] args)
     {
-        using StreamReader input = new StreamReader("../../input.txt");
+        using StreamReader input = new StreamReader("../../../input.txt");
 
         Dictionary<int, int> map = new Dictionary<int, int>();
         
