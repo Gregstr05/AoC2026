@@ -26,8 +26,24 @@ class Program
         int result = 1;
         foreach (var id in top3)
             result *= id;
-        
-        
+
+
+        Console.WriteLine("Most:");
         Console.WriteLine(result);
+
+        var bottom3 = map
+            .OrderBy(kvp => kvp.Value)
+            .Take(3)
+            .Select(kvp => kvp.Key)
+            .ToList();
+
+        int result2 = 1;
+        foreach (var id in bottom3)
+        {
+            result2 *= id;
+        }
+        
+        Console.WriteLine("Least:");
+        Console.WriteLine(result2);
     }
 }
