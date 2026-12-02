@@ -10,7 +10,7 @@ class Program
         
         string input = File.ReadAllText("../../../input.txt");
 
-        int distance = 0;
+        int distance = GetDistanceToNext('r', input[0]);
         for (int i = 0; i < input.Length-1; i++)
         {
             distance += GetDistanceToNext(input[i], input[i+1]);
@@ -26,13 +26,13 @@ class Program
 
         bool bFoundCurrent = false;
         int steps = 0;
-        for (int i = 0; i < order.Length; i++)
+        for (int i = 0; i < order.Length*2; i++)
         {
-            if (order[i] == current)
-                bFoundCurrent = true;
             if (bFoundCurrent)
                 steps++;
-            if (order[i] == next)
+            if (order[i%order.Length] == current)
+                bFoundCurrent = true;
+            if (bFoundCurrent && order[i%order.Length] == next)
                 break;
         }
         return steps;
