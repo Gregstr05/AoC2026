@@ -13,7 +13,7 @@ class Program
     {
         Console.WriteLine("Goodbye, World!");
         
-        string input = File.ReadAllText("./input.txt").Trim();
+        string input = File.ReadAllText("../../../input.txt").Trim();
 		
 		var counts = input.GroupBy(c=> c)
 			.ToDictionary(g => g.Key, g => g.Count());
