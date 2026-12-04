@@ -14,23 +14,57 @@ class Program
         {
             string line = input.ReadLine();
 
-            int length = line.Length;
-            int unknowns = line.Select(x => x == '?').Count(x => x);
-
-            if (unknowns == length)
+            if (line.Length == 0)
             {
-                sum++;
                 continue;
             }
 
-            if (length - unknowns == 1)
-            {
-                sum++;
-                continue;
-            }
+            sum += MinInstructions(line);
             
         }
 
         Console.WriteLine(sum);
+    }
+
+    static int MinInstructions(string barcode)
+    {
+        int n = barcode.Length;
+        
+        var known = new List<(int index, char letter)>();
+        for (int i = 0; i < n; i++)
+        {
+            if (barcode[i] != '?')
+            {
+                known.Add((i, barcode[i]));
+            }
+        }
+        
+        // Try periods
+        for (int p = 1; p <= n; p++)
+        {
+            if (IsPeriodConsistent(known, p))
+            {
+                return p;
+            }
+        }
+        
+        return 1;
+    }
+
+    static bool IsPeriodConsistent(List<(int index, char letter)> known, int p)
+    {
+        var assigned = new Dictionary<int, char>();
+
+        foreach ((int index, char letter) in known)
+        {
+            int r = index % p;
+
+            if (assigned.TryGetValue(r, out char existing) && existing != letter)
+                return false;
+            
+            assigned[r] = letter;
+        }
+        
+        return true;
     }
 }
