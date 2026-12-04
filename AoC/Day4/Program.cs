@@ -6,8 +6,9 @@ class Program
     {
         Console.WriteLine("Goodbye, World!");
         
-        using StreamReader input = File.OpenText("../../../input.txt");
-
+        string input = File.ReadAllText("../../../input.txt").Replace("\n", "");
+        Console.WriteLine(input);
+/*
         int sum = 0;
         
         while (!input.EndOfStream)
@@ -21,9 +22,9 @@ class Program
 
             sum += MinInstructions(line);
             
-        }
+        }*/
 
-        Console.WriteLine(sum);
+        Console.WriteLine(MinInstructions(input));
     }
 
     static int MinInstructions(string barcode)
